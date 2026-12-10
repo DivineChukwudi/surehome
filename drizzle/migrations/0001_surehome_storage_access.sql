@@ -1,0 +1,4 @@
+CREATE POLICY listing_photos_read ON storage.objects FOR SELECT TO anon USING(bucket_id='listing-photos');
+CREATE POLICY storage_read_auth ON storage.objects FOR SELECT TO authenticated USING(bucket_id='listing-photos' OR (bucket_id='payment-proofs' AND ((storage.foldername(name))[1]=(select auth.uid())::text OR (select public.has_role((select auth.uid()),'admin')))));
+CREATE POLICY storage_insert_own ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id IN ('listing-photos','payment-proofs') AND (storage.foldername(name))[1]=(select auth.uid())::text);
+CREATE POLICY storage_delete_own ON storage.objects FOR DELETE TO authenticated USING(bucket_id='listing-photos' AND (storage.foldername(name))[1]=(select auth.uid())::text);

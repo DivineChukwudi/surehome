@@ -1,0 +1,7 @@
+import { createFileRoute, notFound } from '@tanstack/react-router';
+import { ShieldCheck } from 'lucide-react';
+import { marketplaceQuery } from '@/lib/marketplace-query';
+import { pageHead } from '@/lib/marketplace';
+import { ListingCard } from '@/components/marketplace';
+export const Route=createFileRoute('/agent/$id')({loader:async({context,params})=>{const data=await context.queryClient.ensureQueryData(marketplaceQuery);const profile=data.profiles.find(p=>p.id===params.id);if(!profile)throw notFound();return {profile,listings:data.listings.filter(l=>l.owner_id===params.id)};},head:({loaderData})=>pageHead(loaderData?.profile.full_name||'Property professional','View this Surehome property professional’s verification level and active listings.'),component:Profile});
+function Profile(){const {profile:p,listings}=Route.useLoaderData();return <main className="page-container"><div className="profile-heading"><div className="agent-avatar">{p.full_name.charAt(0)}</div><div><h1>{p.full_name}</h1><p className="page-intro">{p.account_type==='agent'?'Property agent':'Landlord'} · Member since {new Date(p.created_at).toLocaleDateString('en-ZA',{month:'long',year:'numeric'})}</p><span className="trust-badge"><ShieldCheck size={16}/>{p.id_verified?'ID verified':p.phone_verified?'Phone verified':'Not yet verified'}</span></div></div><h2 className="mb-6">Active properties ({listings.length})</h2><div className="property-grid">{listings.map(l=><ListingCard key={l.id} listing={l}/>)}</div></main>}

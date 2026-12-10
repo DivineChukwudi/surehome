@@ -1,0 +1,4 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { StaticPage } from '@/components/static-page';
+import { pageHead } from '@/lib/marketplace';
+export const Route=createFileRoute('/how-we-verify')({head:()=>pageHead('How we verify listings','Understand Surehome trust levels and the checks shown on every property.'),component:()=> <StaticPage title="A little certainty goes a long way."><p>We show exactly what has been checked. A trust badge is not a guarantee, so always view a property before paying.</p><h2>Phone verified</h2><p>We confirmed the agent or landlord can be reached on their phone number.</p><h2>ID verified</h2><p>We checked an identity document privately. Documents are never shown publicly.</p><h2>Property visited</h2><p>Someone from Surehome visited the property and confirmed it matches the listing.</p></StaticPage>});
